@@ -1,0 +1,82 @@
+/* Styles spécifiques pour index.html et conclusion.html */
+
+main {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+main section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+main section ul {
+    list-style-type: none;
+    font-size: 1em;
+}
+
+main section ol {
+    text-align: left;
+    align-self: flex-start;
+    padding-left: 20px;
+    list-style-type: none;
+}
+
+/* Le style de tableau de base est dans style-commun.css */
+/* Ceux-ci sont des styles spécifiques pour la table de conclusion */
+
+#conclusionoutils table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+
+#conclusionoutils table thead th {
+    background-color: #808080;
+    color: var(--lightcolor);
+    padding: 12px;
+    text-align: center;
+    border: 1px solid var(--darkcolor);
+}
+
+#conclusionoutils table tbody td {
+    background-color: var(--lightcolor);
+    padding: 12px;
+    border: 1px solid var(--darkcolor);
+    text-align: left;
+}
+
+#conclusionoutils table tbody tr:first-child th {
+    background-color: #90EE90;
+    color: var(--darkcolor);
+    padding: 12px;
+    border: 1px solid var(--darkcolor);
+    font-weight: bold;
+}
+
+
+#conclusionoutils table tbody tr:nth-child(2) th {
+    background-color: #28a745;
+    color: var(--lightcolor);
+    padding: 12px;
+    border: 1px solid var(--darkcolor);
+    font-weight: bold;
+}
+
+
+#conclusionoutils table tbody tr:nth-child(3) th {
+    background-color: #dc3545;
+    color: var(--lightcolor);
+    padding: 12px;
+    border: 1px solid var(--darkcolor);
+    font-weight: bold;
+}
+
+
+#conclusionoutils table tbody th {
+    text-align: left;
+    font-weight: bold;
+}

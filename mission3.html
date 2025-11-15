@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission 3 BDD</title>
+    <link rel="stylesheet" href="assets/css/style-commun.css">
+    <link rel="stylesheet" href="assets/css/mission3.css">
+</head>
+
+<body>
+<header>
+    <nav>
+        <label for="toggle">☰</label>
+        <input type="checkbox" id="toggle">
+        <ul class="menu">
+            <li><a href="index.html">Accueil</a></li>
+            <li> <a href="mission1.html">Mission 1</a></li>
+            <li><a href="mission2.html">Mission 2</a></li>
+            <li><a href="mission3.html">Mission 3</a></li>
+            <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <h1>Proposition d’indicateur </h1>
+    
+    <article>
+        <h3>
+            Enoncé 1: Lister les produits qui sont situés dans la zone européenne
+        </h3>
+        <section class="interet">
+            <h5>Interet :</h5>
+            <p>
+                Il serait intéressant de regarder si l’entreprise Kdou est
+                écoresponsable car c’est l’un de ses objectifs finals.
+                Comme Kdou est une entreprise francaise, les produits européens
+                sont donc + avantageux car nécessite - de cout de transport
+                ce qui réduit l'empreinte carbone lié au transport.
+                Cela correspond à l'objectif stratégique de développement
+                durable de l'entreprise.
+            </p>
+        </section>
+
+        <section class="requete-sql">
+            <h5>Requête SQL :</h5>
+            <pre><code>
+SELECT Pays.PaysFR AS Pays_Fournisseur,prod.Nomprod AS Nom_produit 
+FROM (Produit AS prod INNER JOIN Fournisseur AS Four ON prod.Nofour = 
+Four.Nofour)INNER JOIN Pays On Four.NoPays = Pays.NoPays  
+WHERE UE = "Membre" 
+ORDER BY Pays.PaysFR 
+            </code></pre>
+        </section>
+
+        <section class="explication">
+            <h5>Conception :</h5>
+            <p>D’abord, il faut faire 2 jointures pour avoir les données 
+entre le pays, le fournisseur, et le produit. Ensuite, il faut filtrer selon 
+les produits européens avec une WHERE 
+Enfin on fait un tri pour faciliter la lecture avec un ORDER BY. 
+On décidera d’afficher le Nom du produit + Le pays d’origine de 
+son fournisseur </p>
+        </section>
+
+        <section class="resultat">
+            <h5>Résultat:</h5>
+            <img src="assets/img/indicmatthieu.png" alt="extrait liste de produits européeens">
+        </section>
+    </article>
+
+
+    <article>
+        <h3>
+            Enoncé 2:Calculer et comparer le chiffre d'affaires total généré par 
+les fournisseurs européens par rapport à celui généré par les 
+fournisseurs hors-UE 
+        </h3>
+
+        <section class="interet">
+            <h5>Interet :</h5>
+            <p>
+                Etant donné que KDou cherche à être plus éco-responsable,
+                il serait judicieux de privilégier leurs échanges commerciaux
+                sur de courtes distances (l’Europe, plutôt que l’international).
+                Ainsi, on souhaite comparer la rentabilité de ses fournisseurs européens
+                et non européens et voir si l’entreprise priorise principalement les
+                européens.
+            </p>
+        </section>
+
+        <section class="requete-sql">
+            <h5>Requête SQL :</h5>
+            <pre><code>
+SELECT SUM(CoutAchat * CoefMarge * (1 - [Remise (%)]) * Quantité) AS CA, Pays.UE
+FROM (((Produit INNER JOIN Categorie ON Produit.CodeCateg = Categorie.CodeCateg)
+INNER JOIN DetailCommande ON Produit.RefProd = DetailCommande.[Réf produit])
+INNER JOIN Fournisseur ON Fournisseur.NoFour = Produit.NoFour)
+INNER JOIN Pays ON Fournisseur.NoPays = Pays.NoPays
+GROUP BY UE ORDER BY 1 DESC;
+            </code></pre>
+        </section>
+
+        <section class="explication">
+            <h5>Conception :</h5>
+            <p>
+                Nous souhaitons comparés le total de CA générés par les produits
+                importés depuis les états de l’union européennes, à celui
+                des non-européens. Pour ce faire, on devra faire quatre jointures
+                afin d’obtenir tous les éléments permettant le calcul du chiffre
+                d'affaires (celui-ci étant obtenu à partir de l’opérateur SUM dans
+                le SELECT). On devra alors utiliser GROUP BY pour que les CA européens
+                et non-européens soient sommer séparément. On n'oublie pas d’ajouter
+                la colonne “UE” dans le SELECT, afin qu’on puisse visuellement savoir
+                quel CA correspond à quel cas. On trie par nombre décroissant pour afficher
+                le plus grand au-dessus du plus petit.
+            </p>
+        </section>
+
+        <section class="resultat">
+            <h5>Résultat :</h5>
+            <img src="assets/img/resultat6.png" height="85" width="448" alt="Tableau comparatif du chiffre d'affaires UE vs Hors-UE">
+            <p>
+                On constate que, bien que les états membres leurs permettent de
+                générer plus de revenus que ceux qui ne le sont pas, l’écart
+                n’est cependant pas nécessairement assez élevé pour une entreprise
+                qui se veut éco-responsable. Ainsi, obtenir plus de fournisseurs
+                européens et diminuer ceux à l’international pour limiter la pollution
+                liée aux transports serait à l’avantage de KDou, afin que la grande
+                majorité de leurs profits proviennent de distances plus courtes.
+            </p>
+        </section>
+    </article>
+
+    <article>
+        <h3>
+            Enoncé 3 : cherchons les produits qui n’ont jamais été vendu
+            regrouper par type de produit
+        </h3>
+
+        <section class="interet">
+            <h5>Interet :</h5>
+            <p>
+                permet à KDOU de rationaliser son offre et de pouvoir prendre
+                une décision par rapport à ceux-ci : soit potentiellement le
+                supprimer du catalogue ce qui permet de potentiellement réduire
+                les couts de stockage soit essayer de comprendre pourquoi le produit
+                ne se vend pas et le mettre en valeur d’une manière ou d’une autre.
+            </p>
+        </section>
+
+        <section class="requete-sql">
+            <h5>Requête SQL:</h5>
+            <pre><code>
+SELECT  RefProd, NomProd, NomCateg, CoutAchat
+FROM (Categorie LEFT JOIN Produit ON Categorie.CodeCateg=Produit.CodeCateg)
+LEFT JOIN DetailCommande ON Produit.RefProd=DetailCommande.[Réf produit]
+WHERE DetailCommande.[Réf produit] IS NULL
+ORDER BY NomCateg;
+            </code></pre>
+        </section>
+
+        <section class="explication">
+            <h5>Conception :</h5>
+            <p>
+                on cherche les produits jamais commandé ainsi que leurs prix qui peux
+                servir de justification et on les trie par categories de produit
+                pour se faire on commence par faire une jointure externe entre categorie,
+                produit et detailcommande. Puis on selection toute les produit qui n'ont
+                aucune clé étrangère dans DetailCommande puis on les projette que les attributs
+                RefProd, NomProd, NomCateg, CoutAchat et on trie les enregistrements en fonction de Nom categ
+
+            </p>
+        </section>
+
+        <section class="resultat">
+            <h5>Résultat :</h5>
+            <img src="assets/img/resultat7.png" height="371" width="600" alt="Liste des produits jamais vendus triés par catégorie">
+            <p>
+                Parmi les produits invendus on va retrouver surtout des boissons
+                cela pourrait indiquer déjà KDOU pour leur faire comprendre quel
+                sont les types de produits qui ont le plus de produit non vendu
+                notamment grâce au critère du prix qui est assez important pour
+                comprendre si le produit est trop cher.
+            </p>
+        </section>
+    </article>
+
+
+    <article>
+        <h3>
+            Enoncé 4:Calculer le nombre totale de produit de la catégorie
+            poissons et fruits de mer vendu par Kdou
+        </h3>
+
+        <section class="interet">
+            <h5>Interet :</h5>
+            <p>
+                Il mesure l’exposition de KDOU aux enjeux de la surpêche
+                et de la durabilité des ressources marines. Connaitre ce volume
+                permet à KDOU de piloter son offre vers des fillières plus durables
+                et de communiquer sur cet engagement
+            </p>
+        </section>
+
+        <section class="requete-sql">
+            <h5>Requête SQL :</h5>
+            <pre><code>
+SELECT SUM(DetailCommande.Quantité) AS TotalQuantitePoissons
+FROM (Categorie INNER JOIN Produit ON Categorie.CodeCateg = Categorie.CodeCateg)
+INNER JOIN DetailCommande ON Produit.RefProd = DetailCommande.[Réf produit]
+WHERE Categorie.NomCateg LIKE "poisson"
+            </code></pre>
+        </section>
+
+        <section class="explication">
+            <h5>Conception :</h5>
+            <p>
+                On va devoir intérogger plusieurs tables,
+                premierement une jointure entre Catégorie et Produit via
+                la clé commune CodeCateg. Ensuite Produit à détail commande
+                via la clé commune RefProd. Je fais un filtrage dans le where
+                pour sélectionner seulement les produits de la catégorie poissons.
+                Et enfin on utilise la fonction d’agrégation SUM pour additionner
+                les quantités entre elles
+            </p>
+        </section>
+
+        <section class="resultat">
+            <h5>Résultat :</h5>
+
+            <img src="assets/img/resultat8.png" height="56" width="127" alt="resultat de la requete nombre produit poisson">
+        </section>
+    </article>
+
+    <div id="calltoaction">
+        <p>Passons à la conclusion</p>
+        <a href="conclusion.html" class="stylebouton">Conclusion</a>
+    </div>
+</main>
+<footer>
+    <p> SAE S1.04 - KDou Business </p>
+    <p> &copy; Groupe 106 - Amina El Houari, Gabriel Liernard Kwofie, Mathis Piat, Matthieu Perreira</p>
+</footer>
+</body>
+
+</html>

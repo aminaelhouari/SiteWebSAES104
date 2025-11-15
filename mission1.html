@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission 1 - Prise en main de la base de données</title>
+    <link rel="stylesheet" href="assets/css/style-commun.css">
+    <link rel="stylesheet" href="assets/css/mission1.css">
+</head>
+
+<body>
+    <header>
+        <!-- Code de la nav bar a respecter partout-->
+        <nav>
+            <label for="toggle">☰</label>
+            <input type="checkbox" id="toggle">
+            <ul class="menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li> <a href="mission1.html">Mission 1</a></li>
+                <li><a href="mission2.html">Mission 2</a></li>
+                <li><a href="mission3.html">Mission 3</a></li>
+                <li><a href="conclusion.html">Conclusion</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h1>Mission 1 : Prise en main de la base de données</h1>
+            <p>Dans cette mission, ce qui nous a été demandé était la prise en main des données de l'entreprise via l'outil Excel. Cela nous a permis d'identifier les possibles erreurs et incohérences de la base de données.</p>
+        </section>
+
+        <section class="structure">
+            <h2>Bilan de l'étude</h2>
+            <p>Voici un tableau résumant la structure de la base de données :</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Type de clé</th>
+                        <th scope="col">Fournisseur</th>
+                        <th scope="col">Produit</th>
+                        <th scope="col">Catégorie</th>
+                        <th scope="col">Clientèle</th>
+                        <th scope="col">Commande</th>
+                        <th scope="col">DétailCommande</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Clé primaire</th>
+                        <td>N° Fournisseur</td>
+                        <td>RefProduit</td>
+                        <td>CodeCategorie</td>
+                        <td>CodeClient</td>
+                        <td>N°Commande</td>
+                        <td>Aucune</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Clé candidate</th>
+                        <td>Aucune</td>
+                        <td>Aucune</td>
+                        <td>Aucune</td>
+                        <td>Mail</td>
+                        <td>Aucune</td>
+                        <td>Aucune</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Clé étrangère</th>
+                        <td>Aucune</td>
+                        <td>N°Fournisseur <br> CodeCategorie</td>
+                        <td>Aucune</td>
+                        <td>Mail</td>
+                        <td>CodeClient</td>
+                        <td>N°Commande <br> RefProduit</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>Ce modèle respecte bien les principes de normalisations cependant nous avons décidé d'explorer les données plus en profondeur pour valider la cohérence de celle-ci via plusieurs indicateurs.</p>
+            
+            <p>Parmi ces indicateurs figuraient notamment :</p>
+            <ul>
+                <li>La recherche des fournisseurs européens, qui s'élève à <strong>19</strong> </li>
+                <li>L'identification des clients n'ayant jamais passé commande, qui sont au nombre de <strong>2</strong></li>
+                <li>Ou bien encore le décompte des clients parisiens qui s'élève à <strong>5</strong></li>
+            </ul>
+        </section>
+
+        <section class="anomalies">
+            <h2>Bilan des anomalies</h2>
+            <p>Cette exploration nous a permis d'identifier plusieurs soucis dans la base affectant ainsi la qualité des données :</p>
+            <ol>
+                <li>Problème de normalisation :
+                    <ul>
+                        <li>
+                        Les données n’étaient pas uniformisées créant ainsi plusieurs 
+                        doublons qui faussent les analyses. Par exemple : de nombreuses 
+                        villes étaient en double car orthographié de plusieurs manières 
+                        différentes : Besancon/Besançon ou bien encore des saisies 
+                        multiples pour un même pays : USA, U.S.A, États-Unis
+                        </li> 
+                    </ul>
+                    <img src="assets/img/usaortho.png" alt="erreur saisie noms de pays usa">
+                </li>
+                <li>Erreurs critiques de saisies :
+                    <ul>
+                        <li>Des fautes de frappe sur des données clés ont un impact direct sur 
+                        la relation client et la logistique. Par exemple des erreurs sur la clé 
+                        Folk0 au lieu de Folko. Ce qui explique donc les plaintes et 
+                        réclamations du client</li>
+                    </ul>
+                    <img src="assets/img/mission1_code_client.png" alt="erreur saisie code client folk0 et folko">
+                </li>
+                <li>Données incohérentes  :
+                    <ul>
+                        <li>Certaines données étaient tout simplement 
+                        inutilisables en l'état car elles défiaient la logique. La plus critique 
+                        concernait les remises, elles étaient inutilisables car saisies à 
+                        “0,15%” au lieu de 15% </li>
+                        
+                    </ul>
+                    <img src="assets/img/remise.png" alt="remise aberrantes en décimal">
+                </li>
+                <li>Données manquantes  :
+                    <ul>
+                        <li>De nombreuses informations critiques 
+                        n'étaient tout simplement pas renseignées, créant des "trous" dans 
+                        la base. Comme le client "Amaya du Clo" qui n'avait aucune adresse 
+                        enregistrée ou bien encore le produit "Vbeer" n'avait aucun 
+                        "CoutAchat" associé </li>
+                         
+                    </ul>
+                    <img src="assets/img/noadresse1.png" alt="ligne client Amaya du clo sans son adresse ">
+                </li>
+            </ol>    
+        </section>
+
+        <section class="ameliorations">
+            <h2>Améliorations proposées</h2>
+            <p>Suite à ces observations, une liste d'améliorations possibles à appliquer à la base de données a été établie.</p>
+
+            <ol>
+                <li class="souligne">Instaurer des normes et uniformisation :
+                    <p>Il s'agit de créer des règles de saisie pour garantir la cohérence des nouvelles données</p>
+                    <ul>
+                        <li>Créer des listes normalisées pour les attributs tels que les Pays et les Villes (par exemple, imposer "USA" comme valeur unique pour les États-Unis)</li>
+                        <li>Imposer un format commun pour les numéros de téléphone (sur le modèle +33 XX XX XX XX pour la France)</li>
+                        <li>Uniformiser et homogénéiser la syntaxe pour la saisie des adresses </li>
+                    </ul>
+                </li>
+                <li class="souligne">Nettoyage de données :
+                     <p>Cette étape consiste à corriger les erreurs déjà présentes dans la base pour fiabiliser l'historique</p>
+                    <ul>
+                        <li>Corriger les codes clients erronés (par exemple, "Folk0" doit devenir "Folko")</li>
+                        <li>Vérifier les adresses et compléter les informations manquantes (comme pour le client "Amaya du Clo")</li>
+                        <li>Supprimer ou fusionner tous les doublons identifiés</li>
+                        <li>Corriger ou supprimer les numéros de téléphone jugés suspects</li>
+                    </ul>
+                </li>
+                <li class="souligne">Amélioration de la modélisation   :
+                    <p>Ces ajustements visent à rendre la base plus logique et facile à exploiter au quotidien</p>
+                    <ul>
+                        <li>Utiliser des valeurs nulles (NULL) ou des chaînes de caractères vides à la place de "0" lorsqu'une information n'est pas disponible (un stock inconnu n'est pas un stock à 0)</li>
+                        <li>Renommer les attributs peu explicites (comme "Port") pour améliorer la lisibilité de la base</li>
+                        <li>Inverser l'ordre des colonnes de dates pour suivre un flux logique plus intuitif (Date de commande -> Date d’envoi -> Date de livraison)</li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+        
+        <div id="calltoaction">
+        <p>Passons à la mission suivante</p>
+        <a href="mission2.html" class="stylebouton">Mission 2</a>
+        </div>
+        
+    </main>
+    <footer>
+        <p> SAE S1.04 - KDou Business </p>
+        <p> &copy; Groupe 106 - Amina El Houari, Gabriel Liernard Kwofie, Mathis Piat, Matthieu Perreira</p>
+    </footer>
+</body>
+
+</html>

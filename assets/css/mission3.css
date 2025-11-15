@@ -1,0 +1,39 @@
+/* Styles spécifiques pour indicateuroblg.html et indicateurperso.html */
+
+/* Le 'padding-top' du body et la 'position: fixed' du header 
+sont maintenant dans style-commun.css 
+Le style 'body>header' redondant a été supprimé.
+*/
+
+main {
+    padding: 10px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+main header {
+    text-align: center;
+}
+
+main section {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: normal;
+    text-align: left;
+}
+
+pre {
+    background-color: var(--lightcolorhover);
+    text-align: left;
+    font-size: 0.75rem;
+    padding: 0px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--darkcolor);
+}
+
+img {
+    align-self: center;
+}

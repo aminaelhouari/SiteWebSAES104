@@ -1,0 +1,111 @@
+/* Styles spécifiques pour mission2.html */
+
+/* Le 'padding-top' du body et la 'position: fixed' du header 
+ont été déplacés dans style-commun.css 
+*/
+
+main {
+    padding: 10px;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+h1 {
+    padding: 40px;
+    line-height: 1.2em;
+}
+
+h2 {
+    text-decoration: underline;
+    text-align: left;
+}
+
+h4 {
+    color: var(--darkcolor);
+    font-size: 16px;
+    padding-top: 15px;
+    padding-left: 10px;
+    text-align: left;
+    font-weight: bold;
+}
+
+.indicateur {
+    padding-top: 30px;
+    width: 100%;
+    box-sizing: border-box;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+main section {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+main section ul {
+    text-align: left;
+    align-self: flex-start;
+    padding-left: 30px;
+    font-size: 1em;
+    list-style-type: disc;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+main section ul li {
+    margin-bottom: 8px;
+}
+
+main section ol {
+    text-align: left;
+    align-self: flex-start;
+    padding-left: 30px;
+    list-style-type: decimal;
+}
+
+/* Ceci est une surcharge spécifique pour centrer le bouton sur cette page */
+.stylebouton {
+    margin: 32px auto;
+}
+
+/* Les styles de base 'table', 'th', 'td' ont été déplacés vers style-commun.css */
+
+section > p {
+    text-align: left;
+    padding-left: 10px;
+    padding-top: 20px;
+}
+
+/* Les styles '#calltoaction' ont été déplacés vers style-commun.css */
+
+img {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Le style '.gras' a été déplacé vers style-commun.css */
+
+pre {
+    background-color: var(--lightcolorhover);
+    text-align: left;
+    font-size: 0.75rem;
+    padding: 0px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--darkcolor);
+    overflow-x: auto;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+code {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    text-align: left;
+    display: block;
+}

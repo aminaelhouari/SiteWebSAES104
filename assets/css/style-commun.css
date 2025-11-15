@@ -1,0 +1,258 @@
+/*Police dans la DA qu'on a choisi*/
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+
+/*le code couleur a respecter qu'il y a dans le figma*/
+:root {
+    --lightcolor: #F8F6F2;
+    --lightcolorhover: #e6e1d9;
+    --darkcolor: #2A402E;
+    --darkcolorhover: #43684a;
+}
+
+/*Les paramètres que j'ai mis au body et l'ensemble du site pour un aligement correct*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+body {
+    font-family: "Jost", sans-serif;
+    line-height: 1.6;
+    color: var(--darkcolor);
+    background-color: var(--lightcolor);
+    min-height: 100vh;
+    flex: 1;
+    /* Ajout du padding pour le header fixe */
+    padding-top: 80px; 
+}
+
+/*style css pour le header (maintenant fixe)*/
+header {
+    background-color: var(--darkcolor);
+    color: var(--lightcolor);
+    padding: 1rem;
+    text-align: center;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+    /* Styles pour le header fixe (pris de mission2.css) */
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+header nav ul {
+    list-style: none;
+}
+
+header nav ul li {
+    display: inline;
+    margin: 0 10px;
+}
+
+header nav ul li a {
+    color: var(--lightcolor);
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 60px;
+}
+
+header nav ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Style pour le menu dropdown */
+header nav ul li.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+header nav ul li.dropdown .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--darkcolorhover);
+    min-width: 200px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-radius: 4px;
+}
+
+label,
+#toggle {
+    display: none;
+}
+
+/*responsive navbar*/
+@media (max-width: 992px) {
+    label {
+        display: block;
+        font-size: 40px;
+        color: var(--lightcolor);
+    }
+
+    header nav ul li a {
+        margin-right: 0px;
+    }
+
+    .menu {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    #toggle:checked+.menu {
+        display: flex;
+
+    }
+
+    /* Responsive dropdown */
+    header nav ul li.dropdown {
+        display: block;
+    }
+
+    header nav ul li.dropdown .dropdown-menu {
+        position: static;
+        display: none;
+        width: 100%;
+        box-shadow: none;
+    }
+
+    header nav ul li.dropdown:hover .dropdown-menu,
+    #toggle:checked~.menu .dropdown:hover .dropdown-menu {
+        display: block;
+    }
+}
+
+/*style css pour le main*/
+main {
+    padding: 30px;
+    max-width: 800px;
+    margin: auto;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+h1,
+h2 {
+    color: var(--darkcolor);
+    margin-bottom: 0.5rem;
+}
+
+h1 {
+    text-decoration: underline;
+}
+
+main section {
+    margin-bottom: 1rem;
+}
+
+/* Style commun pour le bouton (pris de style-commun.css) */
+.stylebouton {
+    margin: 32px;
+    padding: 5px 80px;
+    cursor: pointer;
+    background-color: var(--lightcolor);
+    color: var(--darkcolor);
+    border: 1px solid var(--darkcolor);
+    border-radius: 30px;
+    box-shadow: -4px 4px var(--darkcolor);
+    font-weight: 700;
+    height: 50px;
+    text-align: center;
+    display: block;
+    width: fit-content;
+}
+
+.stylebouton:hover {
+    margin: 32px;
+    padding: 5px 80px;
+    cursor: pointer;
+    background-color: var(--lightcolorhover);
+    color: var(--darkcolor);
+    border: 1px solid var(--darkcolor);
+    border-radius: 30px;
+    box-shadow: -4px 4px var(--darkcolor);
+}
+
+/* Style commun pour h3 (pris de style-commun.css) */
+h3 {
+    background-color: var(--darkcolor);
+    color: var(--lightcolor);
+    font-size: 18px;
+    padding: 20px;
+}
+
+/*style css pour le footer*/
+footer {
+    background-color: var(--darkcolor);
+    color: var(--lightcolor);
+    text-align: center;
+    padding: 1rem 0;
+    width: 100%;
+    bottom: auto;
+    margin-top: auto;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px -2px 5px -1px, rgba(0, 0, 0, 0.3) 0px -1px 3px -1px;
+}
+
+/* ----- STYLES COMMUNS AJOUTÉS ----- */
+
+/* Style commun pour .gras (pris de mission2.css) */
+.gras {
+    font-weight: bold;
+}
+
+/* Style commun pour les tables (pris de mission1.css & mission2.css) */
+table {
+    background-color: var(--lightcolor);
+    border-collapse: collapse;
+    width: 100%;
+    margin: 20px 0;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+th td {
+    border: 2px solid var(--lightcolorhover);
+}
+
+th {
+    background-color: var(--darkcolor);
+    color: var(--lightcolor);
+    border-bottom: 1px solid var(--lightcolor);
+}
+
+/* Style commun pour calltoaction (pris de mission2.css) */
+#calltoaction > p {
+    text-align: center;
+    padding-top: 80px;
+    padding-bottom: 20px;
+}
+
+#calltoaction {
+    margin-bottom: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}

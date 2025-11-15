@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission 3 BDD</title>
+    <link rel="stylesheet" href="assets/css/style-commun.css">
+    <link rel="stylesheet" href="assets/css/mission2.css">
+</head>
+
+<body>
+<header>
+    <!-- Code de la nav bar a respecter partout-->
+        <nav>
+            <label for="toggle">☰</label>
+            <input type="checkbox" id="toggle">
+            <ul class="menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li> <a href="mission1.html">Mission 1</a></li>
+                <li><a href="mission2.html">Mission 2</a></li>
+                <li><a href="mission3.html">Mission 3</a></li>
+                <li><a href="conclusion.html">Conclusion</a></li>
+            </ul>
+        </nav>
+</header>
+
+<main>
+    <section>
+        <h1>Mission 2 : Exploitation de la base de données</h1>
+        <p> Afin de mieux répondre aux besoins de l'entreprise KDou, nous souhaiterions pouvoir analyser ses données de manière plus efficace.
+            Pour ce faire, nous utiliserons l'interface du logiciel low code Access. En effet, par ce biais, nous pourrons éxecuter des requêtes pertinentes
+            aux objectifs de KDou, notamment sur le sujet de l'environnement. Ceci se fera avec l'usage de l'interface QBE (Query By Exemple) ainsi
+            qu'à l'aide du langage SQL.
+        </p>
+        <h2>Indicateurs pertinents</h2>
+    </section>
+    <section class="indicateur">
+        <h3>Indicateur 1 - Quels sont les produits conditionnés dans du carton ou dans du verre ?</h3>
+        <p><span class="gras">Interprétation : </span>Certaines unités sont nommées
+            "boîtes" ou "bouteilles", mais ne spécifient pas si ce sont des boîtes en papier ou en
+            carton. On a donc décidé d’interpréter la question de manière à ne prendre en
+            compte que les unités où il y a écrit verre ou carton. On fera afficher le nom du
+            produit en question et également la quantité par unité (qui précise le matériel utilisé). </p>
+        <p><span class="gras">Résultat : </span></p>
+        <img src="assets/img/indic1.png" alt="Produits conditionnés dans du carton ou du verre">
+        <p><span class="gras">Code SQL : </span></p>
+        <pre>
+            <code>
+ SELECT Produit.NomProd, Produit.QteParUnit
+FROM Produit
+WHERE Produit.QteParUnit Like "*carton*" Or Produit.QteParUnit Like "*verre*"
+ORDER BY Produit.NomProd
+            </code>
+        </pre>
+    </section>
+    <section class="indicateur">
+        <h3>Indicateur 2 - Est-ce qu’il y a des fournisseurs sans produits au catalogue ?</h3>
+        <p><span class="gras">Interprétation : </span>On recherche les fournisseurs présents dans la table fournisseur mais pas
+            dans celle de produit. On va donc utiliser LEFT JOIN
+            et IS NULL dans notre tri. Aucune consigne n'est donnée, on affichera donc les noms des
+            fournisseurs, leurs numéros et leurs pays pour obtenir des informations
+            pertinentes sur les régions qui proposent ou non des produits.
+        </p>
+        <p><span class="gras">Résultat : </span></p>
+        <img src="assets/img/indic2.png" alt="Fournisseurs sans produits au catalogue">
+        <p><span class="gras">Code SQL : </span></p>
+        <pre>
+        <code>
+SELECT Fournisseur.NoFour, Fournisseur.Societe, Fournisseur.Pays
+FROM Fournisseur LEFT JOIN Produit ON Fournisseur.NoFour = Produit.NoFour
+ WHERE Produit.NoFour IS NULL
+ ORDER BY Fournisseur.Societe
+        </code>
+        </pre>
+    </section>
+    <section class="indicateur">
+        <h3>Indicateur 3 - Pour optimiser les livraisons, on regarde quels couples de clients sont à Paris. Lister les possibilités avec pour chacun Code, société et mail. </h3>
+        <p><span class="gras">Interprétation : </span>On doit faire une auto-jointure sur la table clientèle 
+        à partir de la colonne ville, ainsi qu'exclure les cas où les sociétés 
+        ont le même code, ceci afin d'éviter les paires formées d’une 
+        entreprise avec elle-même </p>
+        <p><span class="gras">Résultat : </span></p>
+        <img src="assets/img/indic3.png" alt="liste de couples clients parisiens">
+        <p><span class="gras">Code SQL : </span></p>
+        <pre>
+            <code>
+SELECT DISTINCT C1.CodeCli, C1.Societe, C1.MailCli, C2.CodeCli, C2.Societe,C2.MailCli  
+FROM Clientele AS C1 INNER JOIN Clientele AS C2 ON C1.Ville = C2.Ville 
+WHERE ((C1.Ville LIKE "Paris") AND (C1.CodeCli &lt; C2.CodeCli))  
+ORDER BY C1.CodeCli, C2.CodeCli;
+            </code>
+        </pre>
+    </section>
+    <section class="indicateur">
+        <h3>Indicateur 4 - Quels fournisseurs proposent de la viande et du poisson ?</h3>
+        <p><span class="gras">Interprétation : </span>Pour cette dernière requête, il est demandé de 
+        trouver les sociétés qui fournissent de la viande parmi celle qui 
+        fournissent du poisson. Il faudra alors faire attention à bien mettre 
+        les parenthèses dans l’expression. On décidera de donner toutes les 
+        informations sur les entreprises.
+        </p>
+        <p><span class="gras">Résultat : </span></p>
+        <img src="assets/img/indic4.png" alt="Fournisseurs qui propsoe viande et poisson">
+        <p><span class="gras">Code SQL : </span></p>
+        <pre>
+        <code>
+SELECT DISTINCT F.*
+FROM ((Fournisseur AS F INNER JOIN Produit AS P1 ON F.NoFour = P1.NoFour) INNER JOIN Categorie AS C1 ON P1.CodeCateg = C1.CodeCateg),
+((Fournisseur AS F2 INNER JOIN Produit AS P2 ON F2.NoFour = P2.NoFour) INNER JOIN Categorie AS C2 ON P2.CodeCateg = C2.CodeCateg)
+WHERE F.NoFour = F2.NoFour AND C1.NomCateg LIKE "*Viande*" AND C2.NomCateg LIKE "*Poisson*"
+ORDER BY F.NoFour
+        </code>
+        </pre>
+    </section>
+    
+    <div id="calltoaction">
+        <p>Passons à la mission suivante</p>
+        <a href="mission3.html" class="stylebouton">Mission 3</a>
+    </div>
+</main>
+<footer>
+    <p> SAE S1.04 - KDou Business </p>
+    <p> &copy; Groupe 106 - Amina El Houari, Gabriel Liernard Kwofie, Mathis Piat, Matthieu Perreira</p>
+</footer>
+</body>
+
+</html>
